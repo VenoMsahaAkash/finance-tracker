@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <i class="fas fa-chart-line"></i>
+            Personal Finance Tracker
+        </h1>
+        <p class="hero-subtitle">Take control of your financial future with smart tracking and insights</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                <i class="fas fa-chart-bar"></i> View Dashboard
+            </a>
+            <a href="{{ url_for('add_transaction') }}" class="btn btn-secondary">
+                <i class="fas fa-plus"></i> Add Transaction
+            </a>
+        </div>
+    </div>
+    <div class="hero-features">
+        <div class="feature-card">
+            <i class="fas fa-wallet"></i>
+            <h3>Track Expenses</h3>
+            <p>Monitor your spending habits and categorize transactions</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Visual Analytics</h3>
+            <p>Understand your finances with beautiful charts and graphs</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-piggy-bank"></i>
+            <h3>Budget Planning</h3>
+            <p>Set budgets and track your progress towards financial goals</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

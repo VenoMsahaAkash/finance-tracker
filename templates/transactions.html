@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Transactions - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="transactions-page">
+    <div class="page-header">
+        <h1><i class="fas fa-list"></i> All Transactions</h1>
+        <a href="{{ url_for('add_transaction') }}" class="btn">
+            <i class="fas fa-plus"></i> Add New
+        </a>
+    </div>
+    
+    <div class="transactions-container">
+        <div class="transactions-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Actions</th> </tr>
+                </thead>
+                <tbody>
+                    {% for transaction in transactions %}
+                    <tr class="transaction-row {{ transaction[1] }}">
+                        <td>
+                            <span class="transaction-type {{ transaction[1] }}">
+                                {% if transaction[1] == 'income' %}
+                                    <i class="fas fa-arrow-up"></i> Income
+                                {% else %}
+                                    <i class="fas fa-arrow-down"></i> Expense
+                                {% endif %}
+                            </span>
+                        </td>
+                        <td>{{ transaction[2] }}</td>
+                        <td class="amount {{ transaction[1] }}">
+                            {% if transaction[1] == 'income' %}+{% else %}-{% endif %}₹{{ "%.2f"|format(transaction[3]) }}
+                        </td>
+                        <td>{{ transaction[4] }}</td>
+                        <td>{{ transaction[5] }}</td>
+                        <td>
+                            <form action="{{ url_for('delete_transaction', transaction_id=transaction[0]) }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this transaction?');">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

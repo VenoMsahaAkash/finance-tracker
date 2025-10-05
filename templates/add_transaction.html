@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Add Transaction - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-plus"></i> Add New Transaction</h2>
+        <p>Record your income or expense transaction</p>
+    </div>
+    
+    <form method="POST" class="transaction-form">
+        <div class="form-group">
+            <label for="type">Transaction Type</label>
+            <select id="type" name="type" required>
+                <option value="">Select Type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <optgroup label="Income" class="income-options" style="display:none;">
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Investment">Investment</option>
+                    <option value="Other Income">Other Income</option>
+                </optgroup>
+                <optgroup label="Expenses" class="expense-options" style="display:none;">
+                    <option value="Food & Dining">Food & Dining</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Bills & Utilities">Bills & Utilities</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Other Expense">Other Expense</option>
+                </optgroup>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" name="amount" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" placeholder="Enter transaction description"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+        
+        <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Save Transaction
+        </button>
+    </form>
+</div>
+
+<script>
+document.getElementById('type').addEventListener('change', function() {
+    const incomeOptions = document.querySelector('.income-options');
+    const expenseOptions = document.querySelector('.expense-options');
+    
+    if (this.value === 'income') {
+        incomeOptions.style.display = 'block';
+        expenseOptions.style.display = 'none';
+    } else if (this.value === 'expense') {
+        incomeOptions.style.display = 'none';
+        expenseOptions.style.display = 'block';
+    } else {
+        incomeOptions.style.display = 'none';
+        expenseOptions.style.display = 'none';
+    }
+});
+
+// Set today's date as default
+document.getElementById('date').valueAsDate = new Date();
+</script>
+{% endblock %}
